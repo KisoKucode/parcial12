@@ -1,11 +1,11 @@
-package LowLevelDesign.DesignVendingMachine;
+package LowLevelDesign.DesignVendingMachine.model;
 
 public class Inventory {
 
-    ItemShelf[] inventory = null;
+    private ItemShelf[] inventory;
 
-    Inventory(int itemCount) {
-        inventory = new ItemShelf[itemCount];
+    public Inventory(int itemCount) {
+        this.inventory = new ItemShelf[itemCount];
         initialEmptyInventory();
     }
 
@@ -23,18 +23,18 @@ public class Inventory {
             ItemShelf space = new ItemShelf();
             space.setCode(startCode);
             space.setSoldOut(true);
-            inventory[i]= space;
+            inventory[i] = space;
             startCode++;
         }
     }
 
     public void addItem(Item item, int codeNumber) throws Exception {
-
         for (ItemShelf itemShelf : inventory) {
-            if (itemShelf.code == codeNumber) {
+            if (itemShelf.getCode() == codeNumber) {
                 if (itemShelf.isSoldOut()) {
-                    itemShelf.item = item;
+                    itemShelf.setItem(item);
                     itemShelf.setSoldOut(false);
+                    return;
                 } else {
                     throw new Exception("already item is present, you can not add item here");
                 }
@@ -43,24 +43,22 @@ public class Inventory {
     }
 
     public Item getItem(int codeNumber) throws Exception {
-
         for (ItemShelf itemShelf : inventory) {
-            if (itemShelf.code == codeNumber) {
+            if (itemShelf.getCode() == codeNumber) {
                 if (itemShelf.isSoldOut()) {
                     throw new Exception("item already sold out");
-                } else {
-
-                    return itemShelf.item;
                 }
+                return itemShelf.getItem();
             }
         }
         throw new Exception("Invalid Code");
     }
 
-    public void updateSoldOutItem(int codeNumber){
+    public void updateSoldOutItem(int codeNumber) {
         for (ItemShelf itemShelf : inventory) {
-            if (itemShelf.code == codeNumber) {
+            if (itemShelf.getCode() == codeNumber) {
                 itemShelf.setSoldOut(true);
+                return;
             }
         }
     }

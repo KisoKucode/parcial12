@@ -1,12 +1,10 @@
-package LowLevelDesign.DesignVendingMachine;
-
-import LowLevelDesign.DesignVendingMachine.Item;
+package LowLevelDesign.DesignVendingMachine.model;
 
 public class ItemShelf {
 
-    int code;
-    Item item;
-    boolean soldOut;
+    private int code;
+    private Item item;
+    private boolean soldOut;
 
     public int getCode() {
         return code;

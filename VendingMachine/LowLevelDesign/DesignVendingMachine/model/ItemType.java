@@ -1,4 +1,4 @@
-package LowLevelDesign.DesignVendingMachine;
+package LowLevelDesign.DesignVendingMachine.model;
 
 public enum ItemType {
 

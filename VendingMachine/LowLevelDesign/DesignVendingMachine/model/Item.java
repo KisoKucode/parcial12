@@ -1,8 +1,8 @@
-package LowLevelDesign.DesignVendingMachine;
+package LowLevelDesign.DesignVendingMachine.model;
 
 public class Item {
-    ItemType type;
-    int price;
+    private ItemType type;
+    private int price;
 
     public ItemType getType() {
         return type;

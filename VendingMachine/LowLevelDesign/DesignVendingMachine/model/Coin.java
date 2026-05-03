@@ -1,4 +1,4 @@
-package LowLevelDesign.DesignVendingMachine;
+package LowLevelDesign.DesignVendingMachine.model;
 
 public enum Coin {
 
@@ -7,7 +7,7 @@ public enum Coin {
     DIME(10),
     QUARTER(25);
 
-    public int value;
+    public final int value;
 
     Coin(int value) {
         this.value = value;

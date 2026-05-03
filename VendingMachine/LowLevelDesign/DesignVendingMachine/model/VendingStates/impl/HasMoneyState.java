@@ -1,32 +1,27 @@
-package LowLevelDesign.DesignVendingMachine.VendingStates.impl;
+package LowLevelDesign.DesignVendingMachine.model.VendingStates.impl;
 
-import LowLevelDesign.DesignVendingMachine.Coin;
-import LowLevelDesign.DesignVendingMachine.Item;
-import LowLevelDesign.DesignVendingMachine.VendingMachine;
-import LowLevelDesign.DesignVendingMachine.VendingStates.State;
-import LowLevelDesign.DesignVendingMachine.VendingMachine;
+import LowLevelDesign.DesignVendingMachine.model.Coin;
+import LowLevelDesign.DesignVendingMachine.model.Item;
+import LowLevelDesign.DesignVendingMachine.model.VendingMachine;
+import LowLevelDesign.DesignVendingMachine.model.VendingStates.State;
 
 import java.util.List;
 
 public class HasMoneyState implements State {
 
-    public HasMoneyState(){
-        System.out.println("Currently Vending machine is in HasMoneyState");
-    }
-
     @Override
-    public void clickOnInsertCoinButton(VendingMachine machine) throws Exception {
-        return;
+    public void clickOnInsertCoinButton(VendingMachine machine) {
     }
 
     @Override
     public void clickOnStartProductSelectionButton(VendingMachine machine) throws Exception {
         machine.setVendingMachineState(new SelectionState());
+        machine.getView().mostrarMensaje("Currently Vending machine is in SelectionState");
     }
 
     @Override
     public void insertCoin(VendingMachine machine, Coin coin) throws Exception {
-        System.out.println("Accepted the coin");
+        machine.getView().mostrarMensaje("Accepted the coin");
         machine.getCoinList().add(coin);
     }
 
@@ -47,7 +42,7 @@ public class HasMoneyState implements State {
 
     @Override
     public List<Coin> refundFullMoney(VendingMachine machine) throws Exception {
-        System.out.println("Returned the full amount back in the Coin Dispense Tray");
+        machine.getView().mostrarMensaje("Returned the full amount back in the Coin Dispense Tray");
         machine.setVendingMachineState(new IdleState(machine));
         return machine.getCoinList();
     }
